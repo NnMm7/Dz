@@ -1,0 +1,31 @@
+start: statement*
+
+?statement: const_stmt
+          | assignment_stmt
+
+const_stmt: "const" NAME "=" value ";"
+assignment_stmt: NAME "=" value ";"
+
+?value: number
+      | array
+      | dict
+      | eval_expr
+
+number: NUMBER
+array: "(" [value ("," value)*] ")"
+dict: "struct" "{" [pair ("," pair)*] "}"
+pair: NAME "=" value
+
+eval_expr: EVAL
+
+NUMBER: /0[xX][0-9a-fA-F]+/
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+EVAL: /\$[^$]*\$/
+
+REM_COMMENT.2: /REM[^\n]*/
+ML_COMMENT.2: "/#" /(.|\n)*?/ "#/"
+
+%import common.WS
+%ignore WS
+%ignore REM_COMMENT
+%ignore ML_COMMENT
